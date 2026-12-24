@@ -2,168 +2,196 @@
 <html lang="da">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#305058">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Aldersbevis">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.svg">
 <title>Aldersbevis</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#e7eaea;font-family:Inter,system-ui,-apple-system,sans-serif;
-display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 14px 40px;color:#12181a}
-.phone{width:330px;height:700px;background:#eceff0;border-radius:34px;overflow:hidden;position:relative;
-display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(0,0,0,.3);border:7px solid #14181a}
-.statusbar{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;
-font-size:11px;font-weight:600;background:#eceff0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#f2f5f7;font-family:Inter,system-ui,-apple-system,sans-serif;color:#1c2528}
+.app{max-width:430px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#eef1f3;position:relative;overflow:hidden}
+.statusbar{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:11px;font-weight:600}
 .statusbar.hide{display:none}
-.icons{letter-spacing:1px;font-size:9px}
-.hdr{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;
-background:#f4f5f5;border-bottom:1px solid #dfe3e3}
+.icons{font-size:9px;letter-spacing:1px}
+.sheetwrap{flex:1;background:#f2f5f7;border-radius:14px 14px 0 0;margin:0 6px;padding:0 12px 14px;display:flex;flex-direction:column;overflow:hidden}
+.hdr{height:48px;display:flex;align-items:center;justify-content:center;position:relative}
 .hdr-t{font-size:15px;font-weight:500}
-.luk{font-size:15px;color:#c8102e;font-weight:500}
-.card{flex:1;margin:10px;border-radius:18px;padding:14px;display:flex;flex-direction:column;color:#fff;
-position:relative;overflow:hidden;
-background:radial-gradient(120% 80% at 15% 0%,#4d7679 0%,#3a5c5f 42%,#28403f 100%)}
-.card:after{content:"";position:absolute;right:-60px;bottom:-40px;width:230px;height:230px;
-border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%)}
+.gear{position:absolute;left:0;top:13px;width:24px;height:24px;border:0;background:none;padding:0;color:#7d898d;font-size:15px;line-height:24px}
+.gear.hide{opacity:0}
+.luk{position:absolute;right:0;top:14px;font-size:15px;color:#c8102e}
+.card{border-radius:9px;padding:12px;position:relative;overflow:hidden;color:#fff}
+.card.petrol{background:#305058}
+.card.red{background:#a11f30}
+.swirl{position:absolute;inset:0;background:radial-gradient(60% 90% at 92% 8%,rgba(0,0,0,.16),transparent 70%),radial-gradient(50% 70% at 8% 100%,rgba(255,255,255,.05),transparent 70%)}
 .row1{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.logo{font-size:15px;font-weight:700;letter-spacing:-.3px}
-.tag{font-size:8px;letter-spacing:1.6px;opacity:.85;font-weight:600}
-.badge{font-size:44px;font-weight:700;line-height:1;text-align:center;margin:8px 0 10px;
-letter-spacing:-1px;position:relative;z-index:2}
-.photo{width:92px;height:112px;margin:0 auto;border-radius:10px;background:#dfe6e6;
-border:2.5px solid #fff;overflow:hidden;position:relative;z-index:2}
+.logo{display:flex;align-items:center;gap:5px}
+.emark{width:15px;height:15px;border-radius:4px;background:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;line-height:1;color:#305058}
+.card.red .emark{color:#a11f30}
+.ltxt{font-size:14px;font-weight:700;letter-spacing:-.2px}
+.tag{font-size:7.5px;letter-spacing:1.3px;font-weight:500;opacity:.92}
+.body{display:flex;align-items:center;gap:12px;margin-top:9px;position:relative;z-index:2;min-height:78px}
+.photo{width:62px;height:74px;border-radius:5px;background:#dfe6e6;border:2px solid #fff;overflow:hidden;flex:0 0 auto}
 .photo img{width:100%;height:100%;object-fit:cover;display:none}
-.who{text-align:center;margin-top:9px;position:relative;z-index:2}
-.who.hide{display:none}
-.nm{font-size:15px;font-weight:600}
-.bd{font-size:12.5px;opacity:.9;margin-top:1px}
-.gyld{font-size:9.5px;opacity:.62;margin-top:3px}
-.rows{margin-top:auto;display:flex;flex-direction:column;gap:1px;position:relative;z-index:2}
-.r{display:flex;justify-content:space-between;align-items:center;background:#fff;border:0;font:inherit;
-font-size:12.5px;font-weight:500;padding:9px 12px;text-align:left;cursor:pointer}
-.r:first-child{border-radius:8px 8px 0 0}
-.r:last-child{border-radius:0 0 8px 8px}
-.ch{color:#9aa5a5;font-size:15px;line-height:1}
-.note{font-size:8.5px;opacity:.6;margin-top:8px;line-height:1.35;position:relative;z-index:2}
-.homebar{height:16px;display:flex;align-items:center;justify-content:center;background:#eceff0}
-.homebar:after{content:"";width:88px;height:4px;border-radius:4px;background:#12181a;opacity:.75}
+.badge{font-size:44px;font-weight:600;line-height:1;letter-spacing:-1.5px}
+.nameblock{display:none}
+.card.red .badge{display:none}
+.card.red .nameblock{display:block}
+.nlab{font-size:9.5px;color:#e6cdd2;margin-bottom:2px}
+.nm{font-size:14.5px;font-weight:600;line-height:1.2}
+.rowblk{background:#fff;border-radius:9px;margin-top:10px}
+.r{display:flex;justify-content:space-between;align-items:center;width:100%;background:none;border:0;font:inherit;padding:11px 12px;text-align:left}
+.rt{font-size:13.5px;font-weight:600}
+.rs{font-size:11px;color:#7d898d;margin-top:2px}
+.ch{color:#a9b3b6;font-size:17px;line-height:1}
+.r2{width:100%;background:none;border:0;font:inherit;font-size:13px;font-weight:500;color:#c8102e;text-align:left;padding:11px 12px}
+.para{font-size:11.5px;line-height:1.55;color:#4c5a5e;padding:14px 2px 0;margin:0}
+.editor{position:absolute;inset:0;background:rgba(10,16,16,.4);display:none;align-items:flex-end}
+.editor.on{display:flex}
+.ed{background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.ed-h{font-size:14px;font-weight:600;margin-bottom:4px}
+label{font-size:11.5px;color:#6b7777}
+input[type=text],input[type=date]{width:100%;background:#f4f6f7;border:1px solid #dbe1e2;border-radius:8px;padding:9px 10px;font:inherit;font-size:15px}
+input[type=file]{font-size:11px;color:#6b7777}
+.chk{display:flex;gap:8px;align-items:center;font-size:13px}
+.btn{border:0;border-radius:8px;padding:11px;font:inherit;font-size:14.5px;font-weight:600}
+.dl{background:#305058;color:#fff;margin-top:8px}
+.luk2{background:#eef1f3;color:#1c2528;margin-top:6px}
 .sheet{position:absolute;inset:0;background:rgba(10,16,16,.45);display:none;align-items:flex-end}
 .sheet.on{display:flex}
-.sheet-in{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:16px;text-align:center}
+.sheet-in{background:#fff;width:100%;border-radius:14px 14px 0 0;padding:16px;text-align:center}
 .sheet-h{font-size:13px;font-weight:600;margin-bottom:10px}
 .qrbox{display:flex;justify-content:center}
 .qrbox img,.qrbox canvas{width:150px!important;height:150px!important}
-.sheet-p{font-size:10px;color:#6b7777;margin:8px 0 10px}
-.lukknap{width:100%;border:0;border-radius:8px;background:#eceff0;font:inherit;font-size:12.5px;
-font-weight:500;padding:9px;cursor:pointer}
-.panel{width:330px;display:flex;flex-direction:column;gap:6px}
-label{font-size:12px;color:#5b6666}
-input[type=text],input[type=date]{width:100%;background:#fff;border:1px solid #cdd4d4;border-radius:8px;
-padding:9px 10px;font:inherit;font-size:15px}
-input[type=file]{width:100%;font-size:11px;color:#5b6666}
-.chk{display:flex;gap:7px;align-items:center;font-size:13px}
-.dl{margin-top:10px;background:#0f7b6c;color:#fff;border:0;border-radius:8px;padding:11px;
-font:inherit;font-size:15px;font-weight:600;cursor:pointer}
-.hint{font-size:11.5px;color:#5b6666;line-height:1.45;margin:4px 0 0}
+.sheet-p{font-size:10.5px;color:#6b7777;margin:9px 0 11px}
+.lukknap{width:100%;border:0;border-radius:8px;background:#eef1f3;font:inherit;font-size:12.5px;font-weight:500;padding:9px}
 </style>
 </head>
 <body>
-
-<div class="phone" id="phone">
+<div class="app" id="app">
   <div class="statusbar" id="statusbar"><span id="clk"></span><span class="icons">▮▮▮ ⌁ ▭</span></div>
-  <div class="hdr"><span class="hdr-t">Aldersbevis</span><span class="luk">Luk</span></div>
-  <div class="card">
-    <div class="row1"><div class="logo">eBoks</div><div class="tag">ALDERSBEVIS</div></div>
-    <div class="badge" id="badge">18+</div>
-    <div class="photo"><img id="photoImg" alt=""></div>
-    <div class="who" id="who">
-      <div class="nm" id="nm"></div>
-      <div class="bd" id="bd"></div>
-      <div class="gyld" id="gyld"></div>
+  <div class="sheetwrap">
+    <div class="hdr">
+      <button class="gear" id="gear">⚙</button>
+      <span class="hdr-t" id="hdrT">Aldersbevis</span>
+      <span class="luk">Luk</span>
     </div>
-    <div class="rows">
-      <button class="r" id="qrBtn">Vis QR-kode<span class="ch">›</span></button>
-      <button class="r">Del dine oplysninger<span class="ch">›</span></button>
-      <button class="r">Fjern kort</button>
+    <div class="card petrol" id="card">
+      <div class="swirl"></div>
+      <div class="row1"><div class="logo"><span class="emark">e</span><span class="ltxt">Boks</span></div><div class="tag" id="tag">ALDERSBEVIS</div></div>
+      <div class="body">
+        <div class="photo"><img id="photoImg" alt=""></div>
+        <div class="badge" id="badge">18+</div>
+        <div class="nameblock"><div class="nlab">Navn</div><div class="nm" id="nm"></div></div>
+      </div>
     </div>
-    <div class="note">Beviset er udstedt af e-Boks og bruges som dokumentation for alder.</div>
+    <div class="rowblk"><button class="r" id="qrBtn"><div><div class="rt" id="rt">Vis QR-kode</div><div class="rs">Del dine oplysninger</div></div><span class="ch">›</span></button></div>
+    <div class="rowblk"><button class="r2">Fjern kort</button></div>
+    <p class="para" id="para"></p>
   </div>
-  <div class="homebar"></div>
+
   <div class="sheet" id="sheet">
     <div class="sheet-in">
       <div class="sheet-h">Del dine oplysninger</div>
       <div class="qrbox" id="qrbox"></div>
-      <div class="sheet-p">Scan koden for at se navn og fødselsdato</div>
+      <div class="sheet-p" id="sheetP"></div>
       <button class="lukknap" id="sheetLuk">Luk</button>
     </div>
   </div>
-</div>
 
-<div class="panel">
-  <label for="file">Dit foto</label>
-  <input type="file" id="file" accept="image/*">
-  <label for="nameIn">Navn</label>
-  <input type="text" id="nameIn" value="Sofie Krogh Nielsen">
-  <label for="dateIn">Fødselsdato</label>
-  <input type="date" id="dateIn" value="2007-03-12">
-  <label class="chk"><input type="checkbox" id="showWho" checked> Vis navn og fødselsdato</label>
-  <label class="chk"><input type="checkbox" id="showBar"> Vis statuslinje (til download)</label>
-  <button class="dl" id="dl">Download PNG</button>
-  <p class="hint">Slå statuslinjen fra og tag et skærmbillede — så står din egen statuslinje øverst.</p>
+  <div class="editor" id="editor">
+    <div class="ed">
+      <div class="ed-h">Rediger</div>
+      <label for="file">Dit foto</label>
+      <input type="file" id="file" accept="image/*">
+      <label for="nameIn">Navn</label>
+      <input type="text" id="nameIn" value="Julie Jensen">
+      <label for="dateIn">Fødselsdato</label>
+      <input type="date" id="dateIn" value="2007-04-05">
+      <label class="chk"><input type="checkbox" id="isId"> Vis e-Boks ID-kortet</label>
+      <label class="chk"><input type="checkbox" id="showBar"> Vis statuslinje i skærmbilleder</label>
+      <label class="chk"><input type="checkbox" id="hideGear"> Skjul tandhjulet</label>
+      <button class="btn dl" id="dl">Download billede</button>
+      <button class="btn luk2" id="edLuk">Færdig</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 const $=id=>document.getElementById(id);
-const S=JSON.parse(localStorage.getItem('eboks')||'{}');
+const S=JSON.parse(localStorage.getItem('eboks3')||'{}');
 let photo=S.photo||null;
-
-function save(){localStorage.setItem('eboks',JSON.stringify({photo:photo,name:$('nameIn').value,date:$('dateIn').value,who:$('showWho').checked}));}
-function age(d){const t=new Date(),b=new Date(d);let a=t.getFullYear()-b.getFullYear();
-const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a;}
+const P_A='Aldersbeviset lader dig bekræfte din alder og samtidig forblive anonym. Du kan bruge det online eller fysisk til køb med aldersgrænse og ved adgang til koncerter og natteliv.';
+const P_B='e-Boks ID er din digitale identitet, som du nemt og sikkert kan bruge online til at logge ind på andre tjenester og til at bevise, hvem du er ved personligt fremmøde.';
+const save=()=>localStorage.setItem('eboks3',JSON.stringify({photo,name:$('nameIn').value,date:$('dateIn').value,id:$('isId').checked,gear:$('hideGear').checked}));
+function age(d){const t=new Date(),b=new Date(d);let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a;}
 function fmt(d){const x=new Date(d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear();}
-
 function render(){
-  const d=$('dateIn').value;
+  const d=$('dateIn').value,id=$('isId').checked;
+  $('hdrT').textContent=id?'e-Boks ID':'Aldersbevis';
+  $('tag').textContent=id?'E-BOKS ID':'ALDERSBEVIS';
+  $('rt').textContent=id?'Vis QR kode':'Vis QR-kode';
+  $('para').textContent=id?P_B:P_A;
+  $('card').className='card '+(id?'red':'petrol');
   $('nm').textContent=$('nameIn').value||' ';
-  $('bd').textContent=d?fmt(d):'';
-  $('who').classList.toggle('hide',!$('showWho').checked);
   $('statusbar').classList.toggle('hide',!$('showBar').checked);
-  if(d){const a=age(d);$('badge').textContent=a>=25?'25+':a>=21?'21+':'18+';
-    const v=new Date();v.setMonth(v.getMonth()+6);$('gyld').textContent='Gyldig til '+fmt(v);}
+  $('gear').classList.toggle('hide',$('hideGear').checked);
+  if(d){const a=age(d);$('badge').textContent=a>=25?'25+':a>=21?'21+':'18+';}
+  $('sheetP').textContent=($('nameIn').value||'')+(d?' · '+fmt(d):'');
   if(photo){$('photoImg').src=photo;$('photoImg').style.display='block';}
   save();
 }
-function tick(){const n=new Date();$('clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
-setInterval(tick,10000);tick();
-
+setInterval(()=>{const n=new Date();$('clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');},10000);
+$('clk').textContent=new Date().toTimeString().slice(0,5);
 $('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
 r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
-const s=Math.min(1,520/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
-c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.86);render();};
-img.src=r.result;};r.readAsDataURL(f);};
-
-['nameIn','dateIn','showWho','showBar'].forEach(id=>$(id).addEventListener('input',render));
-
+const s=Math.min(1,560/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.87);render();};img.src=r.result;};r.readAsDataURL(f);};
+['nameIn','dateIn','isId','showBar','hideGear'].forEach(i=>$(i).addEventListener('input',render));
 let qrMade=false;
-$('qrBtn').onclick=()=>{if(!qrMade){new QRCode($('qrbox'),{text:'https://e-boks.dk',width:150,height:150});qrMade=true;}
-$('sheet').classList.add('on');};
+$('qrBtn').onclick=()=>{if(!qrMade){new QRCode($('qrbox'),{text:'https://e-boks.dk',width:150,height:150});qrMade=true;}$('sheet').classList.add('on');};
 $('sheetLuk').onclick=()=>$('sheet').classList.remove('on');
-
+$('gear').onclick=()=>$('editor').classList.add('on');
+$('edLuk').onclick=()=>$('editor').classList.remove('on');
 $('dl').onclick=async()=>{
-  const bar=$('showBar');const was=bar.checked;bar.checked=true;bar.dispatchEvent(new Event('input'));
-  const ph=$('phone');ph.style.border='none';ph.style.borderRadius='0';
-  await new Promise(r=>setTimeout(r,120));
-  try{const cv=await html2canvas(ph,{scale:3,backgroundColor:'#eceff0'});
+  const was=$('showBar').checked;$('showBar').checked=true;$('gear').classList.add('hide');render();
+  await new Promise(r=>setTimeout(r,150));
+  try{const cv=await html2canvas($('app'),{scale:3,backgroundColor:'#f2f5f7'});
     const a=document.createElement('a');a.download='aldersbevis.png';a.href=cv.toDataURL('image/png');a.click();}
   catch(e){alert('Download fejlede — brug skærmbillede.');}
-  ph.style.border='7px solid #14181a';ph.style.borderRadius='34px';
-  bar.checked=was;bar.dispatchEvent(new Event('input'));
+  $('showBar').checked=was;render();
 };
-
-if(S.name)$('nameIn').value=S.name;
-if(S.date)$('dateIn').value=S.date;
-if(S.who!==undefined)$('showWho').checked=S.who;
+if(S.name)$('nameIn').value=S.name;if(S.date)$('dateIn').value=S.date;
+if(S.id)$('isId').checked=true;if(S.gear)$('hideGear').checked=true;
 render();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
 </script>
 </body>
 </html>
+{
+  "name": "Aldersbevis",
+  "short_name": "Aldersbevis",
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f5f7",
+  "theme_color": "#305058",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
+const C='eboks-v1';
+self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest','./icon.svg'])))});
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#305058"/>
+  <rect x="120" y="150" width="272" height="180" rx="20" fill="#fff"/>
+  <rect x="150" y="182" width="90" height="112" rx="10" fill="#305058"/>
+  <text x="290" y="285" font-family="Helvetica,Arial,sans-serif" font-size="92" font-weight="700" fill="#305058" text-anchor="middle">18</text>
+</svg>
