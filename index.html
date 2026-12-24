@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aldersbevis</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#e7eaea;font-family:Inter,system-ui,-apple-system,sans-serif;
+display:flex;flex-direction:column;align-items:center;gap:18px;padding:22px 14px 40px;color:#12181a}
+.phone{width:330px;height:700px;background:#eceff0;border-radius:34px;overflow:hidden;position:relative;
+display:flex;flex-direction:column;box-shadow:0 12px 34px rgba(0,0,0,.3);border:7px solid #14181a}
+.statusbar{height:26px;display:flex;justify-content:space-between;align-items:center;padding:0 20px;
+font-size:11px;font-weight:600;background:#eceff0}
+.statusbar.hide{display:none}
+.icons{letter-spacing:1px;font-size:9px}
+.hdr{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;
+background:#f4f5f5;border-bottom:1px solid #dfe3e3}
+.hdr-t{font-size:15px;font-weight:500}
+.luk{font-size:15px;color:#c8102e;font-weight:500}
+.card{flex:1;margin:10px;border-radius:18px;padding:14px;display:flex;flex-direction:column;color:#fff;
+position:relative;overflow:hidden;
+background:radial-gradient(120% 80% at 15% 0%,#4d7679 0%,#3a5c5f 42%,#28403f 100%)}
+.card:after{content:"";position:absolute;right:-60px;bottom:-40px;width:230px;height:230px;
+border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.1),transparent 70%)}
+.row1{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.logo{font-size:15px;font-weight:700;letter-spacing:-.3px}
+.tag{font-size:8px;letter-spacing:1.6px;opacity:.85;font-weight:600}
+.badge{font-size:44px;font-weight:700;line-height:1;text-align:center;margin:8px 0 10px;
+letter-spacing:-1px;position:relative;z-index:2}
+.photo{width:92px;height:112px;margin:0 auto;border-radius:10px;background:#dfe6e6;
+border:2.5px solid #fff;overflow:hidden;position:relative;z-index:2}
+.photo img{width:100%;height:100%;object-fit:cover;display:none}
+.who{text-align:center;margin-top:9px;position:relative;z-index:2}
+.who.hide{display:none}
+.nm{font-size:15px;font-weight:600}
+.bd{font-size:12.5px;opacity:.9;margin-top:1px}
+.gyld{font-size:9.5px;opacity:.62;margin-top:3px}
+.rows{margin-top:auto;display:flex;flex-direction:column;gap:1px;position:relative;z-index:2}
+.r{display:flex;justify-content:space-between;align-items:center;background:#fff;border:0;font:inherit;
+font-size:12.5px;font-weight:500;padding:9px 12px;text-align:left;cursor:pointer}
+.r:first-child{border-radius:8px 8px 0 0}
+.r:last-child{border-radius:0 0 8px 8px}
+.ch{color:#9aa5a5;font-size:15px;line-height:1}
+.note{font-size:8.5px;opacity:.6;margin-top:8px;line-height:1.35;position:relative;z-index:2}
+.homebar{height:16px;display:flex;align-items:center;justify-content:center;background:#eceff0}
+.homebar:after{content:"";width:88px;height:4px;border-radius:4px;background:#12181a;opacity:.75}
+.sheet{position:absolute;inset:0;background:rgba(10,16,16,.45);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet-in{background:#fff;width:100%;border-radius:16px 16px 0 0;padding:16px;text-align:center}
+.sheet-h{font-size:13px;font-weight:600;margin-bottom:10px}
+.qrbox{display:flex;justify-content:center}
+.qrbox img,.qrbox canvas{width:150px!important;height:150px!important}
+.sheet-p{font-size:10px;color:#6b7777;margin:8px 0 10px}
+.lukknap{width:100%;border:0;border-radius:8px;background:#eceff0;font:inherit;font-size:12.5px;
+font-weight:500;padding:9px;cursor:pointer}
+.panel{width:330px;display:flex;flex-direction:column;gap:6px}
+label{font-size:12px;color:#5b6666}
+input[type=text],input[type=date]{width:100%;background:#fff;border:1px solid #cdd4d4;border-radius:8px;
+padding:9px 10px;font:inherit;font-size:15px}
+input[type=file]{width:100%;font-size:11px;color:#5b6666}
+.chk{display:flex;gap:7px;align-items:center;font-size:13px}
+.dl{margin-top:10px;background:#0f7b6c;color:#fff;border:0;border-radius:8px;padding:11px;
+font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.hint{font-size:11.5px;color:#5b6666;line-height:1.45;margin:4px 0 0}
+</style>
+</head>
+<body>
+
+<div class="phone" id="phone">
+  <div class="statusbar" id="statusbar"><span id="clk"></span><span class="icons">▮▮▮ ⌁ ▭</span></div>
+  <div class="hdr"><span class="hdr-t">Aldersbevis</span><span class="luk">Luk</span></div>
+  <div class="card">
+    <div class="row1"><div class="logo">eBoks</div><div class="tag">ALDERSBEVIS</div></div>
+    <div class="badge" id="badge">18+</div>
+    <div class="photo"><img id="photoImg" alt=""></div>
+    <div class="who" id="who">
+      <div class="nm" id="nm"></div>
+      <div class="bd" id="bd"></div>
+      <div class="gyld" id="gyld"></div>
+    </div>
+    <div class="rows">
+      <button class="r" id="qrBtn">Vis QR-kode<span class="ch">›</span></button>
+      <button class="r">Del dine oplysninger<span class="ch">›</span></button>
+      <button class="r">Fjern kort</button>
+    </div>
+    <div class="note">Beviset er udstedt af e-Boks og bruges som dokumentation for alder.</div>
+  </div>
+  <div class="homebar"></div>
+  <div class="sheet" id="sheet">
+    <div class="sheet-in">
+      <div class="sheet-h">Del dine oplysninger</div>
+      <div class="qrbox" id="qrbox"></div>
+      <div class="sheet-p">Scan koden for at se navn og fødselsdato</div>
+      <button class="lukknap" id="sheetLuk">Luk</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <label for="file">Dit foto</label>
+  <input type="file" id="file" accept="image/*">
+  <label for="nameIn">Navn</label>
+  <input type="text" id="nameIn" value="Sofie Krogh Nielsen">
+  <label for="dateIn">Fødselsdato</label>
+  <input type="date" id="dateIn" value="2007-03-12">
+  <label class="chk"><input type="checkbox" id="showWho" checked> Vis navn og fødselsdato</label>
+  <label class="chk"><input type="checkbox" id="showBar"> Vis statuslinje (til download)</label>
+  <button class="dl" id="dl">Download PNG</button>
+  <p class="hint">Slå statuslinjen fra og tag et skærmbillede — så står din egen statuslinje øverst.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const S=JSON.parse(localStorage.getItem('eboks')||'{}');
+let photo=S.photo||null;
+
+function save(){localStorage.setItem('eboks',JSON.stringify({photo:photo,name:$('nameIn').value,date:$('dateIn').value,who:$('showWho').checked}));}
+function age(d){const t=new Date(),b=new Date(d);let a=t.getFullYear()-b.getFullYear();
+const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a;}
+function fmt(d){const x=new Date(d);return String(x.getDate()).padStart(2,'0')+'.'+String(x.getMonth()+1).padStart(2,'0')+'.'+x.getFullYear();}
+
+function render(){
+  const d=$('dateIn').value;
+  $('nm').textContent=$('nameIn').value||' ';
+  $('bd').textContent=d?fmt(d):'';
+  $('who').classList.toggle('hide',!$('showWho').checked);
+  $('statusbar').classList.toggle('hide',!$('showBar').checked);
+  if(d){const a=age(d);$('badge').textContent=a>=25?'25+':a>=21?'21+':'18+';
+    const v=new Date();v.setMonth(v.getMonth()+6);$('gyld').textContent='Gyldig til '+fmt(v);}
+  if(photo){$('photoImg').src=photo;$('photoImg').style.display='block';}
+  save();
+}
+function tick(){const n=new Date();$('clk').textContent=String(n.getHours()).padStart(2,'0')+':'+String(n.getMinutes()).padStart(2,'0');}
+setInterval(tick,10000);tick();
+
+$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+r.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+const s=Math.min(1,520/Math.max(img.width,img.height));c.width=img.width*s;c.height=img.height*s;
+c.getContext('2d').drawImage(img,0,0,c.width,c.height);photo=c.toDataURL('image/jpeg',.86);render();};
+img.src=r.result;};r.readAsDataURL(f);};
+
+['nameIn','dateIn','showWho','showBar'].forEach(id=>$(id).addEventListener('input',render));
+
+let qrMade=false;
+$('qrBtn').onclick=()=>{if(!qrMade){new QRCode($('qrbox'),{text:'https://e-boks.dk',width:150,height:150});qrMade=true;}
+$('sheet').classList.add('on');};
+$('sheetLuk').onclick=()=>$('sheet').classList.remove('on');
+
+$('dl').onclick=async()=>{
+  const bar=$('showBar');const was=bar.checked;bar.checked=true;bar.dispatchEvent(new Event('input'));
+  const ph=$('phone');ph.style.border='none';ph.style.borderRadius='0';
+  await new Promise(r=>setTimeout(r,120));
+  try{const cv=await html2canvas(ph,{scale:3,backgroundColor:'#eceff0'});
+    const a=document.createElement('a');a.download='aldersbevis.png';a.href=cv.toDataURL('image/png');a.click();}
+  catch(e){alert('Download fejlede — brug skærmbillede.');}
+  ph.style.border='7px solid #14181a';ph.style.borderRadius='34px';
+  bar.checked=was;bar.dispatchEvent(new Event('input'));
+};
+
+if(S.name)$('nameIn').value=S.name;
+if(S.date)$('dateIn').value=S.date;
+if(S.who!==undefined)$('showWho').checked=S.who;
+render();
+</script>
+</body>
+</html>
